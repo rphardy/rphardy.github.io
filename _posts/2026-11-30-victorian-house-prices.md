@@ -123,19 +123,19 @@ The data are suburb medians, with no unit-record sales, so a repeat-sales index 
 
 # 05. The Dashboard {#dashboard}
 
-![Overview page](/posts/vic-house-prices-overview.png)
+![Overview page](/img/posts/vic-house-prices-overview.png)
 
 The overview page shows the Victoria-wide index, a map of growth by SA2 (bubble size shows how many suburbs sit behind each estimate) and growth by LGA.
 
-![Trends page](/posts/vic-house-prices-trends.png)
+![Trends page](/img/posts/vic-house-prices-trends.png)
 
 The trends page lets a reader compare LGAs against the Victoria-wide index.
 
-![Data quality page](/posts/vic-house-prices-data-quality.png)
+![Data quality page](/img/posts/vic-house-prices-data-quality.png)
 
 The data quality page shows the share of values by status for each year, how suburb names were matched, and the list of suburbs that weren't.
 
-![Methods and caveats page](/posts/vic-house-prices-methods-caveats.png)
+![Methods and caveats page](/img/posts/vic-house-prices-methods-caveats.png)
 
 ---
 
