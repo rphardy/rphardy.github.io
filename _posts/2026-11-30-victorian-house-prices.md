@@ -52,21 +52,21 @@ I used Claude (Anthropic) to help draft the code. I ran each stage on my own mac
 | LGAs with a complete index | 66 of 79 |
 | Victoria-wide index, 2025 (2015 = 100) | 176.8 |
 
-The Victoria-wide index rises 76.8% over the decade, while the published statewide median rose 52%. The gap is a weighting difference, not an error. The published figure reflects where sales occur, while this index gives every suburb equal weight. (A direct comparison of each suburb's 2015 and 2025 medians gives 78.4%, which confirms the chaining isn't the cause.)
+The Victoria-wide index rises 76.8% over the decade, while the published statewide median rose 52%. The gap is a weighting difference. The published figure reflects where sales occur, while this index gives every suburb equal weight. (A direct comparison of each suburb's 2015 and 2025 medians gives 78.4%, which confirms the chaining isn't the cause.)
 
-Most SA2 estimates rest on only one or two suburbs, so the dashboard falgs these by a confidence scale and the LGA view is the more robust.
+Most SA2 estimates rest on only one or two suburbs, so the dashboard flags these by a confidence scale, and the LGA view is the more robust.
 
 ### Growth/Next Steps {#overview-growth}
 
-- Use unit-record sales and a repeat-sales or hedonic method to control for property mix.
-- Weight suburbs by sales volume, so area figures are comparable with published medians.
 - Resolve the suburbs that were unmatched by mapping them to their parent suburbs, flagged as lower confidence.
 - Repeat the matching with the newer ABS boundary edition.
+- Use unit-record sales and a repeat-sales method to control for property mix.
+- Weight suburbs by sales volume, so area figures are comparable with published medians.
 
 ### Key Definitions {#overview-definition}
 
 - **^ (low sales):** fewer than 10 sales in that year. Kept in the data, flagged, and excluded from the index.
-- **\* (carried forward):** a value carried forward from the previous year because there were zero sales. Not an observation, and excluded.
+- **\* (carried forward):** a value carried forward (imputed) from the previous year because there were zero sales. Not an observation, and excluded.
 - **Preliminary 2026:** a partial-year figure based on few sales. Stored separately and excluded.
 - **Confidence:** the fewest suburbs behind an area's estimate in any year. High is 5 or more, Medium 3 to 4, Low 1 to 2, and None means no complete 2015 to 2025 index could be calculated.
 
@@ -107,13 +107,13 @@ Names were matched in steps: exact, then a unique base name once bracketed text 
 | Unmatched | 30 |
 | Ambiguous | 1 |
 
-Many unmatched names look like sub-areas of larger suburbs, for example Coburg East and Kew North. The data provider uses gazetted neighbourhoods and localities, which the 2021 ABS suburb file may not include. I have reported these suburbs and left them unassigned, instead of guessing. 54 suburbs are flagged because no single SA2 holds 60% of their area.
+Many unmatched names looked like sub-areas of larger suburbs, for example Coburg East and Kew North. The data provider uses gazetted neighbourhoods and localities, which the 2021 ABS suburb file may not include. I have reported these suburbs and left them unassigned, instead of guessing. 54 suburbs are flagged because no single SA2 holds 60% of their area.
 
 ---
 
 # 04. Building the Price Index {#index}
 
-The data are suburb medians, with no unit-record sales, so a repeat-sales or hedonic index isn't possible. Instead I used a matched-pair index:
+The data are suburb medians, with no unit-record sales, so a repeat-sales index isn't possible. Instead I used a matched-pair index:
 
 1. For each suburb and year, take the log change in median price, only when both years are reliable.
 2. For each area and year, take the median of its suburbs' changes. LGAs need at least 3 suburbs. SA2s need only 1, because most are small. To account for this, each SA2 gets a confidence rating based on the number of suburbs that the change rests on.
