@@ -30,7 +30,7 @@ Public property sales statistics are widely used, but they are published as subu
 
 Victoria's Valuer-General publishes the Victorian Property Sales Report as open data. The suburb file gives a median house price for each suburb and year, along with symbols that mark unreliable values. Anyone wanting to compare areas has three problems: the values need cleaning, the suburbs need assigning to standard statistical areas, and any area-level figure needs a clear statement of how much data sits behind it.
 
-This is a self-directed project using public data. It is not a client engagement. The price index it produces is illustrative, and is not a statutory valuation or indexation product.
+This is a self-directed project using public data. The price index it produces is illustrative, and is not a statutory valuation or indexation product.
 
 ### Actions {#overview-actions}
 
@@ -52,9 +52,9 @@ I used Claude (Anthropic) to help draft the code. I ran each stage on my own mac
 | LGAs with a complete index | 66 of 79 |
 | Victoria-wide index, 2025 (2015 = 100) | 176.8 |
 
-The Victoria-wide index rises 76.8% over the decade, while the published statewide median rose 52%. The gap is a weighting difference, not an error. The published figure reflects where sales occur, while this index gives every suburb equal weight. A direct comparison of each suburb's 2015 and 2025 medians gives 78.4%, which confirms the chaining isn't the cause.
+The Victoria-wide index rises 76.8% over the decade, while the published statewide median rose 52%. The gap is a weighting difference, not an error. The published figure reflects where sales occur, while this index gives every suburb equal weight. (A direct comparison of each suburb's 2015 and 2025 medians gives 78.4%, which confirms the chaining isn't the cause.)
 
-Most SA2 estimates rest on only one or two suburbs, so the dashboard grades each one by confidence and the LGA view is the more robust.
+Most SA2 estimates rest on only one or two suburbs, so the dashboard falgs these by a confidence scale and the LGA view is the more robust.
 
 ### Growth/Next Steps {#overview-growth}
 
@@ -87,9 +87,9 @@ Symbol definitions come from the explanatory notes of the Valuer-General's *A Gu
 
 # 02. Cleaning & Data Quality Rules {#cleaning}
 
-The suburb file stores about 4,750 prices as text, uses "-" for missing values, and interleaves flag columns between the years. After cleaning, the 797 suburbs yield 8,618 usable cells, 875 flagged as low sales, 11 carried forward and 60 missing, which leaves 8,251 cells eligible for the index.
+The suburb file stores about 4,750 prices as text, uses "-" for missing values, and intersperses flag columns between the years. After cleaning, the 797 suburbs yield 8,618 usable cells, 875 flagged as low sales, 11 carried forward and 60 missing, which leaves 8,251 cells eligible for the index.
 
-The preliminary 2026 column stood out. 398 of its 765 values carry the low-sales flag, and flagged values swing much more against 2025 than unflagged ones. That is why preliminary data is excluded.
+The preliminary 2026 column stood out and was excluded based on 398 of its 765 values carrying the low-sales flag, and flagged values swinging much more against 2025 than unflagged ones.
 
 The script also logs 151 year-on-year swings of more than 40% for review, and 41 of them involve a low-sales cell.
 
@@ -107,7 +107,7 @@ Names were matched in steps: exact, then a unique base name once bracketed text 
 | Unmatched | 30 |
 | Ambiguous | 1 |
 
-Many unmatched names look like sub-areas of larger suburbs, for example Coburg East and Kew North. The data provider uses gazetted neighbourhoods and localities, which the 2021 ABS suburb file may not include. I report these suburbs and leave them unassigned, instead of guessing. 54 suburbs are flagged because no single SA2 holds 60% of their area.
+Many unmatched names look like sub-areas of larger suburbs, for example Coburg East and Kew North. The data provider uses gazetted neighbourhoods and localities, which the 2021 ABS suburb file may not include. I have reported these suburbs and left them unassigned, instead of guessing. 54 suburbs are flagged because no single SA2 holds 60% of their area.
 
 ---
 
@@ -116,8 +116,8 @@ Many unmatched names look like sub-areas of larger suburbs, for example Coburg E
 The data are suburb medians, with no unit-record sales, so a repeat-sales or hedonic index isn't possible. Instead I used a matched-pair index:
 
 1. For each suburb and year, take the log change in median price, only when both years are reliable.
-2. For each area and year, take the median of its suburbs' changes. LGAs need at least 3 suburbs. SA2s need only 1, because most are small, so each gets a confidence rating.
-3. Chain the yearly changes from 100 in 2015.
+2. For each area and year, take the median of its suburbs' changes. LGAs need at least 3 suburbs. SA2s need only 1, because most are small. To account for this, each SA2 gets a confidence rating based on the number of suburbs that the change rests on.
+3. Plot the yearly changes from 100 in 2015.
 
 ---
 
