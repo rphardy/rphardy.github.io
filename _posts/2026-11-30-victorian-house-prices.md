@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Mapping Victorian House Price Movements With Visible Data Quality
-image: /posts/house-prices-title-img.png
+image: /posts/vic-house-prices-overview.png
 tags: [Python,SQL,Power BI,Spatial Data,Data Quality]
 ---
 
