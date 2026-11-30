@@ -32,6 +32,7 @@ Victoria's Valuer-General publishes the Victorian Property Sales Report as open 
 
 This is a self-directed project using public data. The price index it produces is illustrative, and is not a statutory valuation or indexation product.
 
+
 ### Actions {#overview-actions}
 
 I built a three-stage pipeline in Python and SQL, then presented the results in Power BI:
@@ -41,7 +42,8 @@ I built a three-stage pipeline in Python and SQL, then presented the results in 
 3. **Indexing:** built a chain-linked house price index by SA2 and LGA, with a confidence rating for each SA2.
 4. **Dashboard:** four pages covering an overview map, trends, data quality and method.
 
-I used Claude (Anthropic) to help draft the code. I ran each stage on my own machine, checked the outputs against published figures, and built the dashboard myself.
+I used Claude (Anthropic) to help draft the code and dashboard layout. I ran each stage on my own machine, checked the outputs against published figures, and built the dashboard.
+
 
 ### Results {#overview-results}
 
@@ -56,12 +58,14 @@ The Victoria-wide index rises 76.8% over the decade, while the published statewi
 
 Most SA2 estimates rest on only one or two suburbs, so the dashboard flags these by a confidence scale, and the LGA view is the more robust.
 
+
 ### Growth/Next Steps {#overview-growth}
 
 - Resolve the suburbs that were unmatched by mapping them to their parent suburbs, flagged as lower confidence.
 - Repeat the matching with the newer ABS boundary edition.
 - Use unit-record sales and a repeat-sales method to control for property mix.
 - Weight suburbs by sales volume, so area figures are comparable with published medians.
+
 
 ### Key Definitions {#overview-definition}
 
@@ -71,6 +75,7 @@ Most SA2 estimates rest on only one or two suburbs, so the dashboard flags these
 - **Confidence:** the fewest suburbs behind an area's estimate in any year. High is 5 or more, Medium 3 to 4, Low 1 to 2, and None means no complete 2015 to 2025 index could be calculated.
 
 ---
+
 
 # 01. Data Overview {#data-overview}
 
