@@ -28,7 +28,7 @@ Public property sales statistics are widely used, but they are published as subu
 
 ### Context {#overview-context}
 
-Victoria's Valuer-General publishes the Victorian Property Sales Report as open data. The suburb file gives a median house price for each suburb and year, along with symbols that mark unreliable values. Anyone wanting to compare areas has three problems: the values need cleaning, the suburbs need assigning to standard statistical areas, and any area-level figure needs a clear statement of how much data sits behind it.
+Victoria's Valuer-General publishes the Victorian Property Sales Report as open data. The suburb file gives a median house price for each suburb and year, along with symbols that mark unreliable values. Anyone wanting to compare areas has three problems: the values need cleaning, the suburbs need assigning to standard areas, and any area-level figure needs a clear statement of how much data sits behind it.
 
 This is a self-directed project using public data. The price index it produces is illustrative, and is not a statutory valuation or indexation product.
 
@@ -42,7 +42,7 @@ I built a three-stage pipeline in Python and SQL, then presented the results in 
 3. **Indexing:** built a chain-linked house price index by SA2 and LGA, with a confidence rating for each SA2.
 4. **Dashboard:** four pages covering an overview map, trends, data quality and method.
 
-I used Claude (Anthropic) to help draft the code and dashboard layout. I ran each stage on my own machine, checked the outputs against published figures, and built the dashboard.
+I used Claude (Anthropic) to help draft the code and dashboard layout. I ran each stage on my own machine in Spyder (IDE), checked the outputs against published figures, and built the dashboard in Power BI.
 
 
 ### Results {#overview-results}
